@@ -87,8 +87,8 @@ class FinancialDocumentExtractor:
         
         with open(document_path, "rb") as f:
             poller = self.azure_client.begin_analyze_document(
-                "prebuilt-document",
-                document=f
+                "prebuilt-read",
+                body=f
             )
 
         result = poller.result()
@@ -135,7 +135,7 @@ Return the information as a valid JSON object."""
         
         try:
             message = self.claude_client.messages.create(
-                model="claude-3-5-sonnet-20241022",
+                model="claude-haiku-4-5",
                 max_tokens=2000,
                 system=system_prompt,
                 messages=[
@@ -277,12 +277,13 @@ def main():
         extractor = FinancialDocumentExtractor()
         
         # Example: Process documents (update with actual paths)
-        sample_docs = [
-            # Add your document paths here
-            # "path/to/document1.pdf",
-            # "path/to/document2.pdf",
-        ]
-        
+        sample_docs = Path(
+            "/Users/rajivdas/Documents/Doc Intelligence/FINDocuments/lexpartners_capital_statements/"
+        )
+        sample_docs = list(sample_docs.glob("*.pdf"))
+        sample_docs = [str(doc) for doc in sample_docs]
+        print(f"Found {len(sample_docs)} documents for processing")
+
         if sample_docs:
             results = extractor.process_multiple_documents(sample_docs)
             df = extractor.save_results(results)
