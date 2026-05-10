@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  financial-doc-intelligence:
+    build: .
+    container_name: financial-doc-intelligence
+    environment:
+      AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT: ${AZURE_DOCUMENT_INTELLIGENCE_ENDPOINT}
+      AZURE_DOCUMENT_INTELLIGENCE_KEY: ${AZURE_DOCUMENT_INTELLIGENCE_KEY}
+      CLAUDE_API_KEY: ${CLAUDE_API_KEY}
+      LOG_LEVEL: INFO
+    volumes:
+      - ./documents:/app/documents
+      - ./output:/app/output
+      - ./logs:/app/logs
+    ports:
+      - "8000:8000"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

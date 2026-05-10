@@ -1,0 +1,48 @@
+[tool.poetry]
+name = "financial-doc-intelligence"
+version = "1.0.0"
+description = "Extract structured financial data from documents using Azure Document Intelligence and Claude AI"
+authors = ["Your Name <you@example.com>"]
+license = "MIT"
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+azure-ai-documentintelligence = "^1.0.0"
+anthropic = "^0.28.1"
+python-dotenv = "^1.0.0"
+pandas = "^2.2.0"
+openpyxl = "^3.11.0"
+requests = "^2.31.0"
+pydantic = "^2.5.0"
+python-dateutil = "^2.8.2"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.0"
+black = "^23.7.0"
+flake8 = "^6.1.0"
+isort = "^5.12.0"
+pylint = "^2.17.0"
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311']
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "--cov=. --cov-report=html --cov-report=term-missing"
+
+[tool.pylint.messages_control]
+disable = ["C0111", "C0103", "R0903"]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
